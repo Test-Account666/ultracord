@@ -3,7 +3,7 @@
  * @description The swirling paint from behind Balatro's table, in red, blue and dark teal, with the game's big pixels.
  * @author Ultracord
  * @tags games, abstract
- * @version 1.0.1
+ * @version 1.0.2
  * @mode dark
  * @source https://www.shadertoy.com/view/XXtBRr
  * @license CC BY-NC-SA 3.0, Copyright (c) xxidbr9, from LocalThunk's Balatro
@@ -27,6 +27,7 @@
    non-commercial, keep this credit, share changes under the same terms. */
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(14 22 24 / 0%);
    --bg-secondary: rgb(18 28 30 / 0%);
    --bg-primary: rgb(22 35 37 / 0%);
@@ -36,6 +37,41 @@
    --text-normal: #ffffff;
    --text-muted: #c4d2d6;
    --ui-border-color: rgb(254 95 85 / 18%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

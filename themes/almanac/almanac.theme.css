@@ -3,7 +3,7 @@
  * @description A valley under the real sky: the sun crosses it on your clock, the moon shows tonight's phase, a shooting star falls when someone mentions you and the village lights up while you are in a call.
  * @author Ultracord
  * @tags nature
- * @version 1.0.1
+ * @version 1.0.2
  * @mode dark
  * @param time_of_day select now|dawn|noon|dusk|night Time of day
  * @param speed number 1 0..4 Speed
@@ -17,6 +17,7 @@
    day" setting picks one). */
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(10 12 24 / 16%);
    --bg-secondary: rgb(12 14 28 / 12%);
    --bg-primary: rgb(14 16 32 / 10%);
@@ -26,6 +27,41 @@
    --text-normal: #f4f1ea;
    --text-muted: #bdb6c8;
    --ui-border-color: rgb(255 214 160 / 14%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

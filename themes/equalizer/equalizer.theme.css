@@ -3,7 +3,7 @@
  * @description A row of glowing bars behind Discord that moves with what you hear: lows on the left, mids in the middle, highs on the right.
  * @author Ultracord
  * @tags abstract
- * @version 1.0.1
+ * @version 1.0.2
  * @mode dark
  * @param bars number 48 8..128 Bars
  * @param height number 1 0.25..2.5 Bar height
@@ -18,6 +18,7 @@
    voices of a call, a stream and Discord's own sounds all move the bars. */
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(8 8 16 / 16%);
    --bg-secondary: rgb(10 10 20 / 12%);
    --bg-primary: rgb(12 12 24 / 10%);
@@ -27,6 +28,41 @@
    --text-normal: #f2f2f7;
    --text-muted: #a6a6bd;
    --ui-border-color: rgb(124 240 200 / 14%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

@@ -3,7 +3,7 @@
  * @description A deep-sea night where each Discord event gives off its own light: a gold shockwave for mentions, pink sonar for DMs, bubbles when you send, glowing plankton while someone types.
  * @author Ultracord
  * @tags nature
- * @version 1.0.1
+ * @version 1.0.2
  * @mode dark
  * @param speed number 1 0.25..3 Speed
  * @param light color #59bfd9 Surface light
@@ -27,6 +27,7 @@
    shockwave. */
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(2 10 18 / 12%);
    --bg-secondary: rgb(3 14 24 / 8%);
    --bg-primary: rgb(4 18 30 / 6%);
@@ -36,6 +37,41 @@
    --text-normal: #e8fbff;
    --text-muted: #94b8c4;
    --ui-border-color: rgb(79 224 208 / 16%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

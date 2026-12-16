@@ -3,12 +3,13 @@
  * @description Twisted mandelbox tunnel with kaleidoscopic geometry, glowing sweepers, sparkling particles, ambient occlusion and subsurface scattering.
  * @author Toxin.Zero
  * @tags fractal, abstract
- * @version 1.0.0
+ * @version 1.0.1
  * @mode dark
  */
 
 :root {
     --app-frame-background: rgb(0 0 0 / 0%);
+    --app-frame-border: #00000000;
 
     --bg-tertiary: rgb(7 12 18 / 28%);
     --bg-secondary: rgb(7 12 18 / 20%);
@@ -70,6 +71,41 @@
     --brand-experiment: var(--accent-color);
     --brand-experiment-560: #c95a18;
     --brand-experiment-600: #913d0b;
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+    padding-bottom: 28px;
+    overflow: hidden;
+}
+
+#sidebar-nav {
+    padding-bottom: 16px;
+    overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 71px;
+    right: 0;
+    height: 24px;
+    border-color: rgb(255 255 255 / 6%);
+    border-top-width: 1dpx;
+    border-left-width: 1dpx;
+    border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: 0;
+    bottom: 28px;
+    width: 1dpx;
+    background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

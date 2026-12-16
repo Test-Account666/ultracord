@@ -3,7 +3,7 @@
  * @description Capri from Cyberpunk: Edgerunners 2. The green plates glow, the eyes pulse and light runs through the circuits. A DM sets off berserk mode, a ping raises a shield of hexagons and your typing makes the picture glitch.
  * @author Ultracord
  * @tags anime
- * @version 1.0.0
+ * @version 1.0.1
  * @mode dark
  * @image cyberpunk-capri.jpg
  * @image masks cyberpunk-capri-masks.png
@@ -28,6 +28,7 @@
 
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(10 3 16 / 0%);
    --bg-secondary: rgb(12 4 20 / 0%);
    --bg-primary: rgb(14 5 24 / 0%);
@@ -37,6 +38,41 @@
    --text-normal: #f4edfb;
    --text-muted: #bcabcc;
    --ui-border-color: rgb(125 255 74 / 16%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

@@ -3,7 +3,7 @@
  * @description A neon grid towards a striped sunset that reacts to Discord: the sun flares when you are mentioned, the grid pulses on new messages and turns cyan in a call, and the whole scene moves with the voices you hear.
  * @author Ultracord
  * @tags retro
- * @version 1.0.1
+ * @version 1.0.2
  * @mode dark
  * @param speed number 1 0.25..3 Speed
  * @param grid color #ff33bf Grid color
@@ -15,6 +15,7 @@
 
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(12 3 22 / 12%);
    --bg-secondary: rgb(16 4 28 / 8%);
    --bg-primary: rgb(20 6 34 / 6%);
@@ -24,6 +25,41 @@
    --text-normal: #fdeeff;
    --text-muted: #c4a4d4;
    --ui-border-color: rgb(255 79 184 / 18%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {

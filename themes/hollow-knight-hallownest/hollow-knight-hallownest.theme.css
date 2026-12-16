@@ -3,7 +3,7 @@
  * @description A quiet garden by night. Spores drift up, fireflies circle in the lamp, rain falls on the city far away, the bulbs breathe light, the sign sways and the little knight turns the pages of a book.
  * @author Ultracord
  * @tags games
- * @version 1.0.2
+ * @version 1.0.3
  * @mode dark
  * @image hollow-knight-hallownest.jpg
  * @image masks hollow-knight-hallownest-masks.png
@@ -29,6 +29,7 @@
 
 :root {
    --app-frame-background: rgb(0 0 0 / 0%);
+   --app-frame-border: #00000000;
    --bg-tertiary: rgb(5 12 14 / 0%);
    --bg-secondary: rgb(7 15 17 / 0%);
    --bg-primary: rgb(9 18 20 / 0%);
@@ -38,6 +39,41 @@
    --text-normal: #e8f3ef;
    --text-muted: #9fb8b1;
    --ui-border-color: rgb(166 227 110 / 16%);
+}
+
+/* The user panel is see-through, so the lists end above it instead of going under. */
+#rail-nav {
+   padding-bottom: 28px;
+   overflow: hidden;
+}
+
+#sidebar-nav {
+   padding-bottom: 16px;
+   overflow: hidden;
+}
+
+/* Discord's frame line, redrawn to end there too: its top and corner, then the divider. */
+#app-body::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 71px;
+   right: 0;
+   height: 24px;
+   border-color: rgb(255 255 255 / 6%);
+   border-top-width: 1dpx;
+   border-left-width: 1dpx;
+   border-radius: 12px 0 0 0;
+}
+
+#rail-nav::after {
+   content: "";
+   position: absolute;
+   top: 24px;
+   right: 0;
+   bottom: 28px;
+   width: 1dpx;
+   background: rgb(255 255 255 / 6%);
 }
 
 @shader background {
